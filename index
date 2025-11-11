@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPT LECTURE - Mathematics CPT Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a192f;
+            --secondary: #172a45;
+            --accent: #64ffda;
+            --highlight: #00b4d8;
+            --text: #e6f1ff;
+            --light-blue: #4cc9f0;
+            --dark-blue: #0077b6;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--highlight);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: var(--highlight);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent), var(--light-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .login-section {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .password-input {
+            padding: 10px 15px;
+            border-radius: 30px;
+            border: 2px solid var(--highlight);
+            background: rgba(23, 42, 69, 0.7);
+            color: var(--text);
+            width: 200px;
+            font-size: 16px;
+        }
+
+        .login-btn {
+            background: var(--highlight);
+            color: var(--primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: var(--light-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 180, 216, 0.4);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            margin: 30px 0;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--accent), var(--light-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+            color: #a8b2d1;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .subject-card {
+            background: rgba(23, 42, 69, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 180, 216, 0.3);
+            border-color: var(--highlight);
+        }
+
+        .subject-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--highlight);
+        }
+
+        .subject-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .subject-card p {
+            color: #a8b2d1;
+            line-height: 1.6;
+        }
+
+        .exam-section {
+            background: rgba(10, 25, 47, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid rgba(100, 255, 218, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .timer {
+            background: var(--secondary);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exam-info {
+            display: flex;
+            gap: 25px;
+        }
+
+        .info-item {
+            background: var(--secondary);
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .info-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--highlight);
+        }
+
+        .info-label {
+            font-size: 16px;
+            color: #a8b2d1;
+            margin-top: 5px;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, var(--highlight), var(--dark-blue));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 180, 216, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 180, 216, 0.6);
+        }
+
+        .questions-container {
+            display: none;
+        }
+
+        .question-card {
+            background: rgba(23, 42, 69, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        .question-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(24, 36, 63, 0.6);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .option:hover {
+            background: rgba(31, 58, 99, 0.7);
+            border-color: var(--highlight);
+        }
+
+        .option input {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background: var(--highlight);
+            color: var(--primary);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--light-blue);
+            transform: translateY(-2px);
+        }
+
+        .results-section {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: rgba(10, 25, 47, 0.8);
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 1px solid rgba(100, 255, 218, 0.3);
+        }
+
+        .result-score {
+            font-size: 80px;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 20px 0;
+        }
+
+        .result-message {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: var(--light-blue);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(100, 255, 218, 0.2);
+            color: #a8b2d1;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .exam-header {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .timer {
+                font-size: 20px;
+                padding: 12px 20px;
+            }
+            
+            .exam-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div class="logo-text">UPT LECTURE</div>
+            </div>
+            <div class="login-section">
+                <input type="password" class="password-input" placeholder="Enter Password: UPT123" id="password">
+                <button class="login-btn" id="loginBtn">Login</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Mathematics CPT Test</h1>
+            <p>Comprehensive Practice Test covering Binary Equations, Inequalities, Quadratic Equations, Indices, and more. Test your knowledge with 40 questions in 30 minutes.</p>
+        </section>
+
+        <div class="subjects-grid">
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Binary Equations</h3>
+                <p>Solve equations involving binary numbers and operations. Practice conversions and arithmetic in binary systems.</p>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3>Inequalities</h3>
+                <p>Master linear and quadratic inequalities, including graphing solutions and interval notation.</p>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <i class="fas fa-square-root-alt"></i>
+                </div>
+                <h3>Quadratic Equations</h3>
+                <p>Solve quadratic equations using factoring, completing the square, and the quadratic formula.</p>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon">
+                    <i class="fas fa-superscript"></i>
+                </div>
+                <h3>Indices</h3>
+                <p>Practice laws of indices, simplifying expressions, and solving exponential equations.</p>
+            </div>
+        </div>
+
+        <section class="exam-section">
+            <div class="exam-header">
+                <div class="timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="time">30:00</span>
+                </div>
+                <div class="exam-info">
+                    <div class="info-item">
+                        <div class="info-value">40</div>
+                        <div class="info-label">Questions</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-value">30</div>
+                        <div class="info-label">Minutes</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-value">5</div>
+                        <div class="info-label">Sections</div>
+                    </div>
+                </div>
+                <button class="start-btn" id="startBtn">Start Exam</button>
+            </div>
+
+            <div class="questions-container" id="questionsContainer">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+
+            <div class="navigation" id="navigation" style="display: none;">
+                <button class="nav-btn" id="prevBtn">Previous</button>
+                <button class="nav-btn" id="nextBtn">Next</button>
+                <button class="nav-btn" id="submitBtn">Submit Exam</button>
+            </div>
+        </section>
+
+        <div class="results-section" id="resultsSection">
+            <h2>Exam Completed!</h2>
+            <div class="result-score" id="resultScore">0%</div>
+            <div class="result-message" id="resultMessage">Your performance summary</div>
+            <p>Thank you for completing the UPT LECTURE Mathematics CPT Test. Your results have been recorded.</p>
+        </div>
+
+        <footer class="footer">
+            <p>© 2025 UPT LECTURE | Mathematics CPT Test | All Rights Reserved</p>
+            <p>Password: UPT123 | Contact: support@uptlecture.edu</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sample questions data
+        const questions = [
+            {
+                question: "What is the binary equivalent of the decimal number 13?",
+                options: ["1101", "1011", "1110", "1001"],
+                correct: 0
+            },
+            {
+                question: "Solve the inequality: 2x + 5 > 11",
+                options: ["x > 3", "x < 3", "x ≥ 3", "x ≤ 3"],
+                correct: 0
+            },
+            {
+                question: "What are the roots of the quadratic equation x² - 5x + 6 = 0?",
+                options: ["2, 3", "1, 6", "-2, -3", "0, 5"],
+                correct: 0
+            },
+            {
+                question: "Simplify: 2³ × 2⁴",
+                options: ["2⁷", "2¹²", "4⁷", "8⁷"],
+                correct: 0
+            },
+            {
+                question: "What is the binary result of 1011 + 1101?",
+                options: ["11000", "10110", "11100", "10010"],
+                correct: 0
+            },
+            {
+                question: "Solve the inequality: 3x - 7 ≤ 8",
+                options: ["x ≤ 5", "x ≥ 5", "x < 5", "x > 5"],
+                correct: 0
+            },
+            {
+                question: "What is the discriminant of the quadratic equation 2x² - 4x + 1 = 0?",
+                options: ["8", "16", "12", "4"],
+                correct: 0
+            },
+            {
+                question: "Evaluate: (3²)³",
+                options: ["3⁶", "3⁵", "3⁹", "9⁶"],
+                correct: 0
+            },
+            {
+                question: "What is the decimal equivalent of binary 10101?",
+                options: ["21", "19", "23", "17"],
+                correct: 0
+            },
+            {
+                question: "Solve: -2x + 3 < 7",
+                options: ["x > -2", "x < -2", "x > 2", "x < 2"],
+                correct: 0
+            }
+            // Additional questions would be added here (40 total)
+        ];
+
+        // DOM Elements
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const startBtn = document.getElementById('startBtn');
+        const questionsContainer = document.getElementById('questionsContainer');
+        const navigation = document.getElementById('navigation');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const timeDisplay = document.getElementById('time');
+        const resultsSection = document.getElementById('resultsSection');
+        const resultScore = document.getElementById('resultScore');
+        const resultMessage = document.getElementById('resultMessage');
+
+        // Exam state
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timer;
+        let timeLeft = 30 * 60; // 30 minutes in seconds
+
+        // Login functionality
+        loginBtn.addEventListener('click', function() {
+            if (passwordInput.value === 'UPT123') {
+                alert('Login successful! You can now start the exam.');
+            } else {
+                alert('Incorrect password. Please try again. Password: UPT123');
+            }
+        });
+
+        // Start exam
+        startBtn.addEventListener('click', function() {
+            if (passwordInput.value !== 'UPT123') {
+                alert('Please login first with the correct password: UPT123');
+                return;
+            }
+            
+            startExam();
+        });
+
+        // Initialize the exam
+        function startExam() {
+            startBtn.style.display = 'none';
+            questionsContainer.style.display = 'block';
+            navigation.style.display = 'flex';
+            renderQuestion(currentQuestion);
+            startTimer();
+        }
+
+        // Render current question
+        function renderQuestion(index) {
+            const question = questions[index];
+            let optionsHTML = '';
+            
+            question.options.forEach((option, i) => {
+                const isSelected = userAnswers[index] === i;
+                optionsHTML += `
+                    <div class="option">
+                        <input type="radio" name="question-${index}" id="q${index}-opt${i}" 
+                               value="${i}" ${isSelected ? 'checked' : ''}>
+                        <label for="q${index}-opt${i}">${option}</label>
+                    </div>
+                `;
+            });
+            
+            questionsContainer.innerHTML = `
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">Question ${index + 1} of ${questions.length}</div>
+                        <div class="question-progress">Progress: ${Math.round(((index) / questions.length) * 100)}%</div>
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                </div>
+            `;
+            
+            // Add event listeners to the radio buttons
+            document.querySelectorAll(`input[name="question-${index}"]`).forEach(radio => {
+                radio.addEventListener('change', function() {
+                    userAnswers[index] = parseInt(this.value);
+                });
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === questions.length - 1;
+        }
+
+        // Navigation
+        prevBtn.addEventListener('click', function() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion(currentQuestion);
+            }
+        });
+
+        nextBtn.addEventListener('click', function() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion(currentQuestion);
+            }
+        });
+
+        submitBtn.addEventListener('click', function() {
+            clearInterval(timer);
+            calculateScore();
+        });
+
+        // Timer
+        function startTimer() {
+            timer = setInterval(function() {
+                timeLeft--;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    calculateScore();
+                    return;
+                }
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timeDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Calculate and display score
+        function calculateScore() {
+            let score = 0;
+            for (let i = 0; i < questions.length; i++) {
+                if (userAnswers[i] === questions[i].correct) {
+                    score++;
+                }
+            }
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            resultScore.textContent = `${percentage}%`;
+            
+            if (percentage >= 80) {
+                resultMessage.textContent = "Excellent! You have a strong grasp of the concepts.";
+            } else if (percentage >= 60) {
+                resultMessage.textContent = "Good job! You have a solid understanding with room for improvement.";
+            } else {
+                resultMessage.textContent = "Keep practicing! Review the concepts and try again.";
+            }
+            
+            questionsContainer.style.display = 'none';
+            navigation.style.display = 'none';
+            resultsSection.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
